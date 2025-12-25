@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design System - Saúde Natural + Autoridade Médica */
+
+@layer base {
+  :root {
+    /* Core Colors - Dark Theme for Better Contrast */
+    --background: 140 20% 8%;
+    --foreground: 0 0% 98%;
+
+    /* Primary - Verde Saúde Vibrante */
+    --primary: 122 55% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 122 45% 55%;
+    --primary-dark: 122 60% 30%;
+
+    /* Secondary - Verde Escuro */
+    --secondary: 122 30% 15%;
+    --secondary-foreground: 0 0% 95%;
+
+    /* CTA - Amarelo Vibrante */
+    --cta: 52 95% 55%;
+    --cta-foreground: 140 40% 10%;
+    --cta-hover: 52 100% 48%;
+
+    /* Muted */
+    --muted: 140 15% 15%;
+    --muted-foreground: 140 10% 65%;
+
+    /* Accent */
+    --accent: 122 35% 20%;
+    --accent-foreground: 122 40% 85%;
+
+    /* Card */
+    --card: 140 20% 12%;
+    --card-foreground: 0 0% 95%;
+
+    /* Popover */
+    --popover: 140 20% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Destructive */
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border & Input */
+    --border: 140 15% 22%;
+    --input: 140 15% 22%;
+    --ring: 122 55% 45%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(122 55% 45%) 0%, hsl(122 45% 55%) 100%);
+    --gradient-section: linear-gradient(180deg, hsl(140 20% 10%) 0%, hsl(140 20% 8%) 100%);
+    --gradient-section-alt: linear-gradient(180deg, hsl(140 25% 6%) 0%, hsl(140 20% 10%) 100%);
+    --gradient-cta: linear-gradient(135deg, hsl(52 95% 55%) 0%, hsl(48 100% 50%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px hsl(0 0% 0% / 0.3);
+    --shadow-md: 0 4px 20px hsl(0 0% 0% / 0.4);
+    --shadow-lg: 0 8px 40px hsl(0 0% 0% / 0.5);
+    --shadow-cta: 0 8px 30px hsl(52 95% 50% / 0.35);
+    --shadow-glow: 0 0 40px hsl(122 55% 45% / 0.3);
+
+    /* Typography */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-hero);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 30px hsl(122 55% 45% / 0.5), 0 0 60px hsl(122 55% 45% / 0.3);
+  }
+
+  .text-cta-glow {
+    text-shadow: 0 0 20px hsl(52 95% 55% / 0.5);
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-section {
+    background: var(--gradient-section);
+  }
+
+  .bg-gradient-section-alt {
+    background: var(--gradient-section-alt);
+  }
+
+  .bg-gradient-cta {
+    background: var(--gradient-cta);
+  }
+
+  .shadow-cta {
+    box-shadow: var(--shadow-cta);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-md);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-pulse-soft {
+    animation: pulseSoft 2s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: var(--shadow-cta);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 12px 40px hsl(52 92% 50% / 0.5);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
